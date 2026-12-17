@@ -12,7 +12,7 @@ button.duz{border:0;background:none;text-decoration:underline;text-underline-off
 :focus-visible{outline:3px solid var(--rose);outline-offset:2px}
 input[type=text],input[type=search],select{width:100%;border:1px solid #9A9DA6;border-radius:6px;padding:9px 11px;min-height:44px;background:#fff}
 [hidden]{display:none!important}
-.w{max-width:1180px;margin:0 auto;padding:0 18px}
+.w{max-width:1500px;margin:0 auto;padding:0 18px}
 header{background:var(--tint);border-bottom:2px solid var(--rose)}
 .ust{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between;padding-top:18px}
 h1{font-size:1.55rem;line-height:1.2;font-weight:750;letter-spacing:-.01em}
@@ -38,6 +38,9 @@ input[type=checkbox],input[type=radio]{accent-color:var(--rose);width:18px;heigh
 .kz{display:grid;grid-template-columns:270px minmax(0,1fr);gap:34px}
 .sz{font-size:.95rem}.sz details{border-bottom:1px solid var(--line)}.sz summary{padding:11px 0;cursor:pointer;font-weight:600}.sz summary b{color:var(--rose)}
 .ops{max-height:260px;overflow:auto;padding:2px 2px 12px}.ops label{display:flex;gap:9px;align-items:flex-start;padding:6px 0;cursor:pointer;line-height:1.3}.ops em{margin-left:auto;font-style:normal;color:var(--soft);font-variant-numeric:tabular-nums;padding-left:8px}
+.kz.gizli{grid-template-columns:minmax(0,1fr)}.kz.gizli .sz{display:none}
+@media(min-width:1100px){.kz.gizli .ls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:44px;align-items:start}.kz.gizli .r:has(details[open]){grid-column:1/-1}}
+#fg{display:inline-flex;align-items:center;gap:10px}#fg svg{flex:none}.l,.kod{max-width:1000px}.sol{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
 .oz{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:2px solid var(--ink)}
 .oz select{width:auto}.oz strong{font-size:1.1rem}
 .r{display:grid;grid-template-columns:minmax(0,1fr) 76px 112px;gap:4px 18px;padding:15px 0;border-bottom:1px solid var(--line);align-items:start}
@@ -55,7 +58,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--rose);width:18px;heigh
 footer{border-top:1px solid var(--line);padding:16px 0 40px;color:var(--soft);font-size:.9rem}
 #msj{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:6px;max-width:92vw;z-index:9}
 #yaz{display:none}
-#fa{display:none}@media(max-width:860px){#fa{display:block;width:100%}#gk:not(.acik2){display:none}.kz{grid-template-columns:minmax(0,1fr);gap:16px}.det{grid-template-columns:minmax(0,1fr)}}
+#fa{display:none}@media(max-width:860px){#fg{display:none!important}.kz.gizli .sz{display:block}#fa{display:block;width:100%}#gk:not(.acik2){display:none}.kz{grid-template-columns:minmax(0,1fr);gap:16px}.det{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.r{grid-template-columns:minmax(0,1fr) 62px}.r .ek{grid-column:1/-1}.optik{display:grid;grid-template-columns:repeat(15,20px);justify-content:space-between;gap:5px 0}.optik i{width:20px;height:20px;font-size:9.5px}.optik span{margin-left:0;grid-column:1/-1}.l{grid-template-columns:38px minmax(0,1fr)}.l .bt{grid-column:2}nav button{padding:10px 11px}.oz select{width:100%}h1{font-size:1.35rem}}
 @media print{body>*:not(#yaz){display:none!important}#yaz{display:block;font-size:10.5pt}#yaz table{width:100%;border-collapse:collapse;margin:10px 0}#yaz th,#yaz td{border:1px solid #777;padding:4px 6px;text-align:left;vertical-align:top}#yaz tr{break-inside:avoid}}
 </style></head><body>
@@ -153,7 +156,7 @@ function satir(r){const d=durum(r),v=P.l.includes(r.k),bk=r.sp.map(c=>BEKLE[c]).
  return `<article class="r"><div><h3>${esc(r.kur)}</h3><p><span class="yer">${esc(yer(r))}</span>, ${esc(r.un)}${r.is_!=r.un&&r.un=='Destek Personeli'?' (iş: '+esc(kucuk(r.is_))+')':''}</p><p class="alt">${esc(r.ed.map(alanKisa).join(' veya '))}</p><p class="alt">${esc(e)}</p>${durY(d)}</div>
  <div class="adet"><b>${r.ad}</b><span>kişi</span></div><button class="ek ${v?'var':''}" data-ek="${r.k}" aria-pressed="${v}">${v?'Listemde':'Listeme ekle'}</button>
  <details data-d="${r.k}"><summary>Şartlar ve geçmiş puanlar</summary><div></div></details></article>`}
-function cKadro(){$('#m').innerHTML=`<div class="kz"><aside class="sz"><input type="search" id="q" aria-label="Ara" placeholder="Kurum, il, unvan veya kod ara" value="${esc(F.q)}">
+function cKadro(){$('#m').innerHTML=`<div class="kz ${H.fg?'gizli':''}"><aside id="sz" class="sz"><input type="search" id="q" aria-label="Ara" placeholder="Kurum, il, unvan veya kod ara" value="${esc(F.q)}">
  <div class="sec" style="margin:10px 0">${[['uygun','Uymayanları gizle'],['hep','Tümünü göster']].map(([v,t])=>`<label><input type="radio" name="fs" value="${v}" ${F.s==v?'checked':''}>${t}</label>`).join('')}</div><button id="fa" aria-expanded="false">Filtrele: il, iş, kurum</button><div id="gk"><div id="gr"></div><button class="duz" id="tem">Seçimleri temizle</button></div></aside><section id="so"></section></div>`;
  $('#gr').innerHTML=GR.map(([g,t])=>`<details data-g="${g}" ${innerWidth>860&&(g=='il'||g=='is_')?'open':''}><summary></summary><div class="ops"></div></details>`).join('');
  let z;$('#q').oninput=e=>{clearTimeout(z);z=setTimeout(()=>{F.q=e.target.value.trim();goster=40;cSonuc()},150)};
@@ -163,11 +166,14 @@ function cSonuc(){GR.forEach(([g,t])=>{const el=$(`details[data-g="${g}"]`),o=el
   el.firstElementChild.innerHTML=t+(F[g].length?` <b>(${F[g].length} seçili)</b>`:'');
   o.innerHTML=Object.keys(s).filter(v=>s[v]||F[g].includes(v)).sort(sirala).map(v=>`<label><input type="checkbox" data-f="${g}" value="${esc(v)}" ${F[g].includes(v)?'checked':''}><span>${esc(v)}</span><em>${s[v]}</em></label>`).join('');o.scrollTop=y});
  const x=R.filter(r=>gec(r)),o={ad:(a,b)=>b.ad-a.ad,il:(a,b)=>sirala(a.il,b.il),kur:(a,b)=>sirala(a.kur,b.kur),g:(a,b)=>(a.min??999)-(b.min??999)}[F.sira];x.sort((a,b)=>o(a,b)||a.k-b.k);
- $('#so').innerHTML=`<div class="oz"><strong>${x.length} kadro, ${x.reduce((t,r)=>t+r.ad,0)} kişilik yer</strong><select id="si" aria-label="Sıralama">${[['ad','Çok kişi alan önce'],['il','İle göre'],['kur','Kuruma göre'],['g','Geçmiş tabanı düşük önce']].map(([v,t])=>`<option value="${v}" ${F.sira==v?'selected':''}>${t}</option>`).join('')}</select></div>
+ $('#so').innerHTML=`<div class="oz"><div class="sol"><button id="fg" aria-controls="sz"></button><strong>${x.length} kadro, ${x.reduce((t,r)=>t+r.ad,0)} kişilik yer</strong></div><select id="si" aria-label="Sıralama">${[['ad','Çok kişi alan önce'],['il','İle göre'],['kur','Kuruma göre'],['g','Geçmiş tabanı düşük önce']].map(([v,t])=>`<option value="${v}" ${F.sira==v?'selected':''}>${t}</option>`).join('')}</select></div>
  ${!P.b.alan.length?'<p class="uyari">Lise alanını seçmediğin için alan isteyen kadrolar elenmedi. <button class="duz" data-git="bilgi">Alanımı seç</button></p>':''}
- ${x.slice(0,goster).map(satir).join('')||'<div class="bos"><h2>Bu seçimlere uyan kadro yok</h2><p class="acik">Soldaki seçimlerden birini kaldır veya “Tümünü göster” seç.</p></div>'}
+ ${x.length?'<div class="ls">'+x.slice(0,goster).map(satir).join('')+'</div>':'<div class="bos"><h2>Bu seçimlere uyan kadro yok</h2><p class="acik">Soldaki seçimlerden birini kaldır veya “Tümünü göster” seç.</p></div>'}
  ${x.length>goster?`<p class="is"><button id="dh">${x.length-goster} kadro daha göster</button></p>`:''}`;
+ fgYaz();$('#fg').onclick=()=>{H.fg=!H.fg;kaydet();$('.kz').classList.toggle('gizli',H.fg);fgYaz()};
  $('#si').onchange=e=>{F.sira=e.target.value;cSonuc()};if($('#dh'))$('#dh').onclick=()=>{goster=999;cSonuc()}}
+function fgYaz(){const n=GR.reduce((t,[g])=>t+F[g].length,0)+(F.q?1:0),b=$('#fg');b.setAttribute('aria-expanded',!H.fg);
+ b.innerHTML='<svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="2"/></svg>'+(H.fg?'Filtreleri aç'+(n?` (${n} seçili)`:''):'Filtreleri gizle')}
 function cListe(){const t=P.l.map(k=>BY[k]);
  if(!t.length){$('#m').innerHTML='<div class="bos"><h2>Listen boş</h2><p class="acik">Kadrolar sekmesinde beğendiğin kadroya “Listeme ekle” de. En çok 30 tercih yapılabilir.</p><button class="ana" data-git="kadro">Kadrolara git</button></div>';return}
  const u=t.filter(r=>durum(r).s=='no').length;
